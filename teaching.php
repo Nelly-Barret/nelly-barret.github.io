@@ -12,6 +12,7 @@ require('functions.php');
 <body>
 	<?php include 'navbar.php'; ?>
     
+	<main class="main-content">
     <section class="anchor light">
 		<h1 class="section-title page-nav-section">Recurring courses</h1>
 		<?php $items = get_recurrent_courses($conn); ?>
@@ -24,7 +25,8 @@ require('functions.php');
 		<h1 class="section-title page-nav-section">Teaching service</h1>
 		<?php $items = get_teaching_service($conn); ?>
 		<?php include("teaching-table.php"); ?>
-    </section>
+	</section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>

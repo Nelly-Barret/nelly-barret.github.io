@@ -6,8 +6,8 @@
 <body>
 	<?php include 'navbar.php'; ?>
     
+	<main class="main-content">
     <section class="anchor light">
-    
 		<h1 class="section-title page-nav-section">Beyond research</h1>
 		<p class="personal-intro">Outside of research and teaching, I enjoy spending time with my partner, riding my motorbike, solving puzzles, and discovering the world through cooking recipes.</p>
 
@@ -63,6 +63,7 @@
             </div>
         </div> -->
     </section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>

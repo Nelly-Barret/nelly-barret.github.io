@@ -11,6 +11,7 @@ require('functions.php');
 <body>
 	<?php include 'navbar.php'; ?>
     
+	<main class="main-content">
     <section class="anchor light">
 		<h1 class="section-title page-nav-section">Invited talks</h1>
 		<?php $items = get_invited_talks($conn); ?>
@@ -28,6 +29,7 @@ require('functions.php');
 		<?php $items = get_female_talks($conn); ?>
 		<?php include("dissemination-table.php"); ?>
     </section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>

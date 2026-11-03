@@ -11,6 +11,7 @@ require('functions.php');
 <body>
 	<?php include 'navbar.php'; ?>
 
+	<main class="main-content">
     <section class="anchor light">	
 		<h1 class="section-title page-nav-section" id="academic-positions">Academic positions</h1>
 		<div class="academic-timeline">
@@ -131,6 +132,7 @@ require('functions.php');
 		<?php include("career-table.php"); ?>
 
     </section>
+	</main>
 
 	<?php include('footer.php'); ?>
 </body>

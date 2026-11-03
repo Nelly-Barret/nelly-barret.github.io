@@ -20,6 +20,7 @@ try {
 <body>
 	<?php include 'navbar.php'; ?>
     
+	<main class="main-content">
     <section class="anchor light">
 		<h1 class="section-title page-nav-section">Research themes</h1>
 		
@@ -58,6 +59,7 @@ try {
 		<?php endforeach; ?> 
 	</div>
     </section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>

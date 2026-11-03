@@ -1,0 +1,574 @@
+/* .section-title {
+	text-align: center;
+	padding-top: 2rem; 
+	padding-bottom: 1rem; 
+}
+
+.subsection-title {
+	padding-top: 2rem; 
+	padding-bottom: 1rem; 
+}
+
+section {
+    margin-left: 8rem;
+	margin-right: 8rem;
+	margin-top: 2rem;
+}
+
+@media only screen and (max-width: 800px) {
+    section {
+		margin-left: 1rem;
+		margin-right: 1rem;
+		margin-top: 1rem;
+	}
+} */
+
+/* personalized h1 section titles with an orange bar underline */
+h1 {
+    width: fit-content;
+    margin: 0 auto 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -30px;
+    right: -30px;
+    height: 3px;
+    background-color: orange;
+}
+
+/* highlight in orange dropdown elements in the navbar */
+.dropdown-menu > li > a:hover {
+    background-image: none;
+    background-color: orange;
+}
+
+/* project cards and their stacked items (project dates, role, grant, website) are of the same background color */
+.card-body, ul.list-group > li {
+	background-color: #F0ECE3 !important;
+}
+
+.card-light {
+	background-color: #f4f4f4 !important;
+}
+
+/* a small space between the project title + tags and the list-group */
+ul.list-group {
+	margin-top: 15px;
+}
+
+ul.list-group {
+	border: none;
+}
+
+.progress {
+	height: 8px;
+	width: 100px;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+.progress-bar {
+	width: 100%; 
+	background-color: orange !important;
+}
+
+.badge > a {
+	color: white !important;
+	text-decoration: none;
+}
+
+.citation {
+	border: none; 
+	background-color: transparent;
+}
+
+ol.publications > li {
+	margin-top: 1rem;
+}
+
+.inline-span {
+	display: inline;
+}
+
+.description {
+	color: grey;
+}
+
+/* for list descriptions, the color needs to be set on each individual li element */
+.description > ul > li {
+	color: grey;
+}
+
+.logo {
+	width: 50px;
+}
+
+/* tables with the same number of columns have columns of the same size (which is not default in Bootstrap as it fits the content */
+.my-table-two, .my-table-three, .my-table-four {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* two column tables */
+.my-table-two td:nth-child(1) {
+    width: 85%;
+}
+.my-table-two td:nth-child(2) {
+    width: 15%;
+}
+
+/* three column tables */
+.my-table-three td:nth-child(1) {
+    width: 10%;
+}
+.my-table-three td:nth-child(2) {
+    width: 75%;
+}
+.my-table-three td:nth-child(3) {
+    width: 15%;
+}
+
+/* four column tables */
+.my-table-four td:nth-child(1) {
+    width: 10%;
+}
+.my-table-four td:nth-child(2) {
+    width: 15%;
+}
+.my-table-four td:nth-child(3) {
+    width: 65%;
+}
+.my-table-four td:nth-child(4) {
+    width: 10%;
+}
+
+/* flush right the open details buttons for project cards */
+.card-body > .collapse-button {
+	text-align: right;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+/* add some space between the project card items and the text */
+.list-group-item > i {
+	margin-right: 1rem;
+}
+
+/* black font-awesome icons when there are links */
+a > i {
+	color: black !important;
+}
+
+/* Current/Finished badges that are in tables should be center in the cell  */
+.status {
+	text-align: center !important;
+	display: block;
+}
+
+/* add some space between the badge and its text below */
+.badge-bottom {
+	margin-bottom: 1rem !important;
+}
+
+p[data-status='Current'] {
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+
+p[data-status='Finished'] {
+    margin: 0;
+    padding: 0;
+}
+
+/* career timeline */
+.academic-timeline {
+    width: 100%;
+    margin: 40px 0;
+}
+
+/* Each row */
+.academic-timeline-item {
+    display: grid;
+    grid-template-columns: 180px 40px 1fr;
+    min-height: 120px;
+}
+
+/* Date */
+.academic-timeline-date {
+    text-align: right;
+    padding-top: 8px;
+    padding-right: 20px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* Line column */
+.academic-timeline-line {
+    position: relative;
+
+    width: 40px;
+
+    min-height: 120px;
+}
+
+/* Vertical line */
+.academic-timeline-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 19px;
+    width: 2px;
+    background-color: #cccccc;
+    display: block;
+}
+
+/* Dot */
+.academic-timeline-dot {
+    position: absolute;
+    z-index: 10;
+    top: 5px;
+    left: 13px;
+    display: block;
+    width: 14px;
+    height: 14px;
+    background-color: #777777;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-sizing: border-box;
+}
+
+/* Current dot */
+.academic-timeline-dot.current {
+    background-color: #198754;
+    width: 16px;
+    height: 16px;
+    left: 12px;
+}
+
+/* Content */
+.academic-timeline-content {
+    padding: 0 0 35px 20px;
+}
+
+/* Title */
+.academic-timeline-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.25rem;
+}
+
+/* Institution */
+.academic-timeline-institution {
+    color: #6c757d;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .academic-timeline-item {
+        grid-template-columns: 30px 1fr;
+        min-height: 0;
+    }
+
+    .academic-timeline-date {
+        grid-column: 2;
+        text-align: left;
+        padding: 0 0 5px 15px;
+    }
+
+    .academic-timeline-line {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 30px;
+        min-height: 100%;
+    }
+
+    .academic-timeline-line::before {
+        left: 14px;
+    }
+
+    .academic-timeline-dot {
+        left: 8px;
+    }
+
+    .academic-timeline-dot.current {
+        left: 7px;
+    }
+
+    .academic-timeline-content {
+        grid-column: 2;
+        padding-left: 15px;
+    }
+}
+
+/* career navigation bar */
+.page-nav {
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 2px solid #dee2e6;
+}
+
+.page-nav .nav-link:hover {
+    color: orange;
+}
+
+.page-nav .dropdown-menu {
+    min-width: 220px;
+}
+
+.page-nav .dropdown-item.active {
+    background-color: orange;
+    color: white;
+}
+
+/** TODO **/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.side-navbar {
+  width: 250px;
+  height: 100%;
+  position: fixed;
+  margin-left: -300px;
+  background-color: #100901;
+  transition: 0.5s;
+}
+
+.nav-link:active,
+.nav-link:focus,
+.nav-link:hover {
+  background-color: #ffffff26;
+}
+
+.my-container {
+  transition: 0.4s;
+}
+
+.active-nav {
+  margin-left: 0;
+}
+
+/* for main section */
+.active-cont {
+  margin-left: 250px;
+}
+
+#menu-btn {
+  background-color: #100901;
+  color: #fff;
+  margin-left: -62px;
+}
+
+.my-container input {
+  border-radius: 2rem;
+  padding: 2px 20px;
+}
+
+
+/** TODO 2 **/
+
+/* =========================================
+   DESKTOP SIDEBAR
+========================================= */
+
+/* @media (min-width: 992px) {
+
+    .sidebar {
+        position: fixed !important;
+        top: 56px;
+        bottom: 0;
+        left: 0;
+
+        width: 230px;
+        height: calc(100vh - 56px);
+
+        background-color: #f8f9fa;
+        border-right: 1px solid #e5e5e5;
+
+        overflow-y: auto;
+        z-index: 1030;
+    }
+
+    .sidebar .offcanvas-body {
+        display: block;
+        padding: 15px 15px;
+    }
+
+    .main-content {
+        margin-left: 260px;
+        padding: 0px 85px;
+    }
+} */
+
+
+/* =========================================
+   SIDEBAR LINKS
+========================================= */
+
+/* .sidebar .nav-link {
+    display: block;
+
+    color: black;
+    padding: 6px 9px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: orange;
+    color: black;
+}
+
+.sidebar .nav-link.active {
+    background-color: orange;
+    color: black;
+    font-weight: 600;
+} */
+
+
+/* =========================================
+   SIDEBAR SECTION HEADINGS
+========================================= */
+
+/* .sidebar-heading {
+    padding: 18px 13px 7px;
+
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+} */
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+/* @media (max-width: 991.98px) {
+
+    .sidebar {
+        --bs-offcanvas-width: 280px;
+        top: 56px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0px 65px;
+    }
+
+}
+
+.page-container {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0px 0px;
+}
+
+@media (max-width: 768px) {
+    .page-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        padding: 0px;
+    }
+} */
+
+/* 
+
+a:not(.nav-link, .navbar-brand) {
+    color: rgb(0, 0, 255) !important;
+}
+
+.navbar {
+    background-color: #110f16 !important;
+    font-size: 1rem;
+}
+
+.navbar-dark .navbar-nav a.nav-link {
+    color: white;
+    text-decoration: none;
+}
+
+.active {
+    background-color: #ff8000;
+    color: black !important;
+    border-radius: 5px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons a {
+    height: 3.5rem;
+    width: 3.5rem;
+    background-color: #495057;
+    color: #fff !important;
+    border-radius: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 3.5rem;
+    margin-inline: 0.5rem;
+}
+
+#orcidLink {
+    background-color: rgb(174, 204, 84);
+    font-size: 0.8rem;
+}
+
+#linkedinLink {
+    background-color: rgb(44, 102, 188) !important;
+
+}
+
+@media only screen and (max-width: 800px) {
+    #photo {
+        display: none;
+    }
+    #intro {
+        padding-right: 0;
+    }
+}
+
+*/

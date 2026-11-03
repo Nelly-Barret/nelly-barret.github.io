@@ -25,7 +25,7 @@ try {
 <body>
 	<?php include 'navbar.php'; ?>
     
-    <!-- SECTION TALKS -->
+    <main class="main-content">
     <section class="anchor light">
 		<h1 class="section-title page-nav-section">Summary</h1>
 		I supervise student projects and theses in the areas of heterogeneous data management, data integration, data exploration and their applications, notably sustainable cities. So far, I had the pleasure to co-supervise <b><?= $nb_bachelor["nb_bachelors"]; ?> Bachelor</b> students and <b><?= $nb_master["nb_masters"]; ?> Master/Engineer</b> students.<br/><br/>
@@ -56,6 +56,7 @@ try {
 		<?php $items = get_bachelor_students($conn); ?>
 		<?php include("internship-table.php"); ?>
 	</section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>

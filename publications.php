@@ -75,6 +75,7 @@ try {
 <body>
 	<?php include 'navbar.php'; ?>
     
+	<main class="main-content">
     <section class="anchor light">
 		<h1 class="section-title page-nav-section">Summary</h1>
 
@@ -108,6 +109,7 @@ try {
 			</ol>
 		<?php endforeach; ?> 
     </section>
+	</main>
 	<?php include('footer.php'); ?>
 </body>
 </html>
