@@ -1,7 +1,7 @@
 <?php
-require('db.php');
-require('utils.php');
-require('functions.php');
+require('./utils/db.php');
+require('./utils/utils.php');
+require('./utils/functions.php');
 ?>
 
 <!DOCTYPE html>
@@ -10,23 +10,26 @@ require('functions.php');
 <?php include 'head.php'; ?>
     
 <body>
-	<?php include 'navbar.php'; ?>
-    
-	<main class="main-content">
-    <section class="anchor light">
-		<h1 class="section-title page-nav-section">Recurring courses</h1>
-		<?php $items = get_recurrent_courses($conn); ?>
-		<?php include("teaching-table.php"); ?>
+	<div class="d-flex" style="min-height: 100vh">
+		<?php include 'navbar.php'; ?>
 
-		<h1 class="section-title page-nav-section">Guest Lectures</h1>
-		<?php $items = get_guest_courses($conn); ?>
-		<?php include("teaching-table.php"); ?>
+		<div class="flex-grow-1">
+			<?php include 'header-button.php'; ?>
+			<main class="p-4 my-main">
+				<h1 class="section-title">Recurring courses</h1>
+				<?php $items = get_recurrent_courses($conn); ?>
+				<?php include("./items/teaching-table.php"); ?>
 
-		<h1 class="section-title page-nav-section">Teaching service</h1>
-		<?php $items = get_teaching_service($conn); ?>
-		<?php include("teaching-table.php"); ?>
-	</section>
-	</main>
-	<?php include('footer.php'); ?>
+				<h1 class="section-title">Guest Lectures</h1>
+				<?php $items = get_guest_courses($conn); ?>
+				<?php include("./items/teaching-table.php"); ?>
+
+				<h1 class="section-title">Teaching service</h1>
+				<?php $items = get_teaching_service($conn); ?>
+				<?php include("./items/teaching-table.php"); ?>
+			</main>
+			<?php include('footer.php'); ?>
+		</div>
+	</div>
 </body>
 </html>

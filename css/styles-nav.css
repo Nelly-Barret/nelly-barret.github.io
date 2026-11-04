@@ -1,0 +1,47 @@
+/* the navbar is dark and fixed on top and is as high as the page is (this avoid that scroll a black navbar without elements when the page is long) */
+#hybridSidebar {
+  background-color: black !important;
+  height: 100%; /* Full-height: remove this if you want "auto" height */
+  position: fixed; /* Fixed Sidebar (stay in place on scroll) */
+  z-index: 1; /* Stay on top */
+  top: 0; /* Stay at the top */
+  overflow-x: hidden; /* Disable horizontal scroll */
+  padding-top: 20px;
+}
+.dropdown-menu {
+  background-color: black;
+}
+
+/* separation bars in the navbar are grey */
+.dropdown-menu > hr {
+  background-color: black !important;
+  color: lightgray;
+  margin: 0.3rem;
+}
+
+/* navbar items are written in grey */
+.dropdown-menu > li > a {
+  background-color: black;
+  color: lightgray;
+}
+
+/* FA icons in the menu should be grey */
+/* and there should be a small space between the icon and the navbar item text */
+.dropdown-menu > li > a > i {
+  color: lightgray !important;
+  margin-right: 0.5rem;
+}
+
+/* when hovering an item in the navbar, it is highlighted in orange */
+.dropdown-menu > li > a:hover {
+  background-color: orange;
+  color: black;
+}
+
+/* to center social icons (can it be used to center any content?) */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+

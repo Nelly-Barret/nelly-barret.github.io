@@ -1,0 +1,53 @@
+/* project cards and their stacked items (project dates, role, grant, website) are of the same background color */
+.card-body, ul.list-group > li {
+	background-color: #F0ECE3 !important;
+}
+
+/* flush right the open details buttons for project cards */
+.card-body > .collapse-button {
+	text-align: right;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+/* add some space between the project card items and the text */
+.list-group-item > i {
+	margin-right: 1rem;
+}
+
+.card-light {
+	background-color: #f4f4f4 !important;
+}
+
+/* a small space between the project title + tags and the list-group */
+ul.list-group {
+	margin-top: 15px;
+}
+
+ul.list-group {
+	border: none;
+}
+
+.progress {
+	height: 8px;
+	width: 100px;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+.progress-bar {
+	width: 100%; 
+	background-color: orange !important;
+}
+
+.badge > a {
+	color: white !important;
+	text-decoration: none;
+}
+
+.citation {
+	border: none; 
+	background-color: transparent;
+}
+
+

@@ -1,7 +1,7 @@
 <?php
-require('db.php');
-require('utils.php');
-require('functions.php');
+require('./utils/db.php');
+require('./utils/utils.php');
+require('./utils/functions.php');
 
 ?>
 
@@ -11,15 +11,18 @@ require('functions.php');
 <?php include 'head.php'; ?>
     
 <body>
-	<?php include 'navbar.php'; ?>
-    
-	<main class="main-content">
-    <section class="anchor light">
-		<h1 class="section-title page-nav-section">Institutional responsabilities</h1>
-		<?php $items = get_institutional_responsabilities($conn, true); ?>
-		<?php include("institutional-table.php"); ?>
-    </section>
-	</main>
-	<?php include('footer.php'); ?>
+	<div class="d-flex" style="min-height: 100vh">
+		<?php include 'navbar.php'; ?>
+
+		<div class="flex-grow-1">
+			<?php include 'header-button.php'; ?>
+			<main class="p-4 my-main">
+				<h1 class="section-title">Institutional responsabilities</h1>
+				<?php $items = get_institutional_responsabilities($conn, true); ?>
+				<?php include("./items/institutional-table.php"); ?>
+			</main>
+			<?php include('footer.php'); ?>
+		</div>
+	</div>
 </body>
 </html>

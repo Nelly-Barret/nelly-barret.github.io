@@ -1,0 +1,142 @@
+
+/* career timeline */
+.academic-timeline {
+    width: 100%;
+    margin: 40px 0;
+}
+
+/* Each row */
+.academic-timeline-item {
+    display: grid;
+    grid-template-columns: 180px 40px 1fr;
+    min-height: 120px;
+}
+
+/* Date */
+.academic-timeline-date {
+    text-align: right;
+    padding-top: 8px;
+    padding-right: 20px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* Line column */
+.academic-timeline-line {
+    position: relative;
+
+    width: 40px;
+
+    min-height: 120px;
+}
+
+/* Vertical line */
+.academic-timeline-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 19px;
+    width: 2px;
+    background-color: #cccccc;
+    display: block;
+}
+
+/* Dot */
+.academic-timeline-dot {
+    position: absolute;
+    z-index: 10;
+    top: 5px;
+    left: 13px;
+    display: block;
+    width: 14px;
+    height: 14px;
+    background-color: #777777;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-sizing: border-box;
+}
+
+/* Current dot */
+.academic-timeline-dot.current {
+    background-color: #198754;
+    width: 16px;
+    height: 16px;
+    left: 12px;
+}
+
+/* Content */
+.academic-timeline-content {
+    padding: 0 0 35px 20px;
+}
+
+/* Title */
+.academic-timeline-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.25rem;
+}
+
+/* Institution */
+.academic-timeline-institution {
+    color: #6c757d;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .academic-timeline-item {
+        grid-template-columns: 30px 1fr;
+        min-height: 0;
+    }
+
+    .academic-timeline-date {
+        grid-column: 2;
+        text-align: left;
+        padding: 0 0 5px 15px;
+    }
+
+    .academic-timeline-line {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 30px;
+        min-height: 100%;
+    }
+
+    .academic-timeline-line::before {
+        left: 14px;
+    }
+
+    .academic-timeline-dot {
+        left: 8px;
+    }
+
+    .academic-timeline-dot.current {
+        left: 7px;
+    }
+
+    .academic-timeline-content {
+        grid-column: 2;
+        padding-left: 15px;
+    }
+}
+
+/* career navigation bar */
+.page-nav {
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 2px solid #dee2e6;
+}
+
+.page-nav .nav-link:hover {
+    color: orange;
+}
+
+.page-nav .dropdown-menu {
+    min-width: 220px;
+}
+
+.page-nav .dropdown-item.active {
+    background-color: orange;
+    color: white;
+}

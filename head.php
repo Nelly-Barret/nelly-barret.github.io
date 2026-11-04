@@ -17,9 +17,14 @@
     <script src="https://kit.fontawesome.com/54ddfbe03a.js" crossorigin="anonymous"></script>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css"/>
-    <!-- <link rel="stylesheet" href="w3schools-styles.css"/> -->
+    <link rel="stylesheet" href="./css/styles-general.css"/>
+    <link rel="stylesheet" href="./css/styles-nav.css"/>
+    <link rel="stylesheet" href="./css/styles-section.css"/>
+    <link rel="stylesheet" href="./css/styles-project.css"/>
+    <link rel="stylesheet" href="./css/styles-publi.css"/>
+    <link rel="stylesheet" href="./css/styles-table.css"/>
+    <link rel="stylesheet" href="./css/styles-timeline.css"/>
 
 	<!-- Automatic "On this page" in the navbar -->
-	<script src="navbar.js"></script>
+	<!-- <script src="navbar.js"></script> -->
 </head>

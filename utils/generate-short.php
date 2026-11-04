@@ -1,7 +1,7 @@
 <?php
-require('db.php');
-require('utils.php');
-require('cv-functions.php');
+require('./utils/db.php');
+require('./utils/tils.php');
+require('./utils/cv-functions.php');
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
@@ -34,7 +34,7 @@ try {
 	$the_latex = generate_tools($the_latex, $conn);
 
 	// generate publications
-	$the_latex = generate_publications($the_latex, $conn);
+	$the_latex = generate_summary_publications($the_latex, $conn);
 
 	// generate awards
 	$the_latex = generate_awards($the_latex, $conn);
@@ -49,7 +49,7 @@ try {
 	$the_latex = generate_research_service($the_latex, $conn);
 	
 	// generate talks
-	$the_latex = generate_dissemination($the_latex, $conn);
+	$the_latex = generate_summary_dissemination($the_latex, $conn);
 	
 	// generate institutional responsabilities
 	$the_latex = generate_institutional($the_latex, $conn);
@@ -58,10 +58,10 @@ try {
 	$the_latex = generate_teaching($the_latex, $conn);
 
 	// generate advising
-	$the_latex = generate_advising($the_latex, $conn);
+	$the_latex = generate_summary_advising($the_latex, $conn);
 
-	// generate training
-	$the_latex = generate_training($the_latex, $conn);
+	// // generate training
+	// $the_latex = generate_training($the_latex, $conn);
 
 	// generate footer
 	$the_latex = generate_footer($the_latex, $conn);

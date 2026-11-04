@@ -1,7 +1,7 @@
 <?php
-require('db.php');
-require('utils.php');
-require('functions.php');
+require('./utils/db.php');
+require('./utils/utils.php');
+require('./utils/functions.php');
 
 try {
 	$SQL_COUNT_BACHELOR_STUDENTS = "SELECT COUNT(DISTINCT person_id) AS nb_bachelors FROM internship WHERE level LIKE '%Bachelor%';"; // count the distinct number of people
@@ -23,22 +23,25 @@ try {
 <?php include 'head.php'; ?>
     
 <body>
-	<?php include 'navbar.php'; ?>
-    
-    <main class="main-content">
-    <section class="anchor light">
-		<h1 class="section-title page-nav-section">Working with me</h1>
-		I supervise student projects and theses in the areas of heterogeneous data management, data integration, data exploration and their applications, notably sustainable cities. So far, I had the pleasure to co-supervise <b><?= $nb_bachelor["nb_bachelors"]; ?> Bachelor</b> students and <b><?= $nb_master["nb_masters"]; ?> Master/Engineer</b> students.<br/><br/>
+	<div class="d-flex" style="min-height: 100vh">
+		<?php include 'navbar.php'; ?>
 
-		<div class="alert alert-info" role="alert">
-		I'm always happy to hear from motivated students, so <b>feel free to reach out!</b><br/>
-		<b>Research areas for supervision you</b>: heterogeneous data management, data integration, data exploration, data lakes and lakehouses.
+		<div class="flex-grow-1">
+			<?php include 'header-button.php'; ?>
+			<main class="p-4 my-main">
+				<h1 class="section-title">Working with me</h1>
+				I supervise student projects and theses in the areas of heterogeneous data management, data integration, data exploration and their applications, notably sustainable cities. So far, I had the pleasure to co-supervise <b><?= $nb_bachelor["nb_bachelors"]; ?> Bachelor</b> students and <b><?= $nb_master["nb_masters"]; ?> Master/Engineer</b> students.<br/><br/>
+
+				<div class="alert alert-info" role="alert">
+				I'm always happy to hear from motivated students, so <b>feel free to reach out!</b><br/>
+				<b>Research areas for supervision you</b>: heterogeneous data management, data integration, data exploration, data lakes and lakehouses.
+				</div>
+				<div class="alert alert-success" role="alert">
+				<b>Academic research is about the journey, not only the outcome</b>: I value authentic intellectual engagement and independant thinking. Therefore, I encourage students —and everyone else— to also value authentic, human-written, imperfect work, rather than relying on AI-generated content that may appear polished but lack a human touch.
+				</div>
+			</main>
+			<?php include('footer.php'); ?>
 		</div>
-		<div class="alert alert-success" role="alert">
-		<b>Academic research is about the journey, not only the outcome</b>: I value authentic intellectual engagement and independant thinking. Therefore, I encourage students —and everyone else— to also value authentic, human-written, imperfect work, rather than relying on AI-generated content that may appear polished but lack a human touch.
-		</div>
-	</section>
-	</main>
-	<?php include('footer.php'); ?>
+	</div>
 </body>
 </html>

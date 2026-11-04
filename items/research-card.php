@@ -1,5 +1,5 @@
 <?php
-require('db.php');
+require('./utils/db.php');
 try {
 	$SQL_PROJECTS_TAGS = "SELECT * FROM project_tag;";
 	$projects_tags = $conn->query($SQL_PROJECTS_TAGS);
@@ -9,10 +9,7 @@ try {
 } catch (Exception $e) {
 	var_dump($e);
 }
-
-
 ?>
-
 
 <div class="card mb-3">
 	<div class="col-md-12">

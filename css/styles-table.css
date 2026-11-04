@@ -1,0 +1,62 @@
+/* tables with the same number of columns have columns of the same size (which is not default in Bootstrap as it fits the content */
+.my-table-two, .my-table-three, .my-table-four {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* two column tables */
+.my-table-two td:nth-child(1) {
+    width: 85%;
+}
+.my-table-two td:nth-child(2) {
+    width: 15%;
+}
+
+/* three column tables */
+.my-table-three td:nth-child(1) {
+    width: 10%;
+}
+.my-table-three td:nth-child(2) {
+    width: 75%;
+}
+.my-table-three td:nth-child(3) {
+    width: 15%;
+}
+
+/* four column tables */
+.my-table-four td:nth-child(1) {
+    width: 10%;
+}
+.my-table-four td:nth-child(2) {
+    width: 15%;
+}
+.my-table-four td:nth-child(3) {
+    width: 65%;
+}
+.my-table-four td:nth-child(4) {
+    width: 10%;
+}
+
+/* logos of conferences or institutions in teaching and talks and student supervision */
+.logo {
+	width: 50px;
+}
+
+/* Activities status */
+
+/* Current/Finished badges that are in tables should be center in the cell  */
+.status {
+	text-align: center !important;
+	display: block;
+}
+
+p[data-status='Current'] {
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+
+p[data-status='Finished'] {
+    margin: 0;
+    padding: 0;
+}

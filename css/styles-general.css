@@ -1,0 +1,19 @@
+/* descriptions are short texts below each teaching and supervision cell
+.description {
+	color: grey;
+}
+
+/* for list descriptions, the color needs to be set on each individual li element */
+.description > ul > li {
+	color: grey;
+}
+
+/* black font-awesome icons when there are links */
+a > i {
+	color: black !important;
+}
+
+/* add some space between the badge and its text below */
+.badge-bottom {
+	margin-bottom: 1rem !important;
+}

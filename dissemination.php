@@ -1,6 +1,6 @@
 <?php
-require('db.php');
-require('functions.php');
+require('./utils/db.php');
+require('./utils/functions.php');
 ?>
 
 <!DOCTYPE html>
@@ -9,27 +9,30 @@ require('functions.php');
 <?php include 'head.php'; ?>
     
 <body>
-	<?php include 'navbar.php'; ?>
-    
-	<main class="main-content">
-    <section class="anchor light">
-		<h1 class="section-title page-nav-section">Invited talks</h1>
-		<?php $items = get_invited_talks($conn); ?>
-		<?php include("dissemination-table.php"); ?>
+	<div class="d-flex" style="min-height: 100vh">
+		<?php include 'navbar.php'; ?>
 
-		<h1 class="section-title page-nav-section">Panels</h1>
-		<?php $items = get_panels($conn); ?>
-		<?php include("dissemination-table.php"); ?>
+		<div class="flex-grow-1">
+			<?php include 'header-button.php'; ?>
+			<main class="p-4 my-main">
+				<h1 class="section-title">Invited talks</h1>
+				<?php $items = get_invited_talks($conn); ?>
+				<?php include("./items/dissemination-table.php"); ?>
 
-		<h1 class="section-title page-nav-section">Vulgarization talks</h1>
-		<?php $items = get_vulgarization($conn); ?>
-		<?php include("dissemination-table.php"); ?>
+				<h1 class="section-title">Panels</h1>
+				<?php $items = get_panels($conn); ?>
+				<?php include("./items/dissemination-table.php"); ?>
 
-		<h1 class="section-title page-nav-section">Female empowerment talks</h1>
-		<?php $items = get_female_talks($conn); ?>
-		<?php include("dissemination-table.php"); ?>
-    </section>
-	</main>
-	<?php include('footer.php'); ?>
+				<h1 class="section-title">Vulgarization talks</h1>
+				<?php $items = get_vulgarization($conn); ?>
+				<?php include("./items/dissemination-table.php"); ?>
+
+				<h1 class="section-title">Female empowerment talks</h1>
+				<?php $items = get_female_talks($conn); ?>
+				<?php include("./items/dissemination-table.php"); ?>
+			</main>
+			<?php include('footer.php'); ?>
+		</div>
+	</div>
 </body>
 </html>

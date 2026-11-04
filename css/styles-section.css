@@ -1,0 +1,49 @@
+/* general layout: there is enough space to have the sidebar and the content */
+@media (min-width: 992px) {
+    .my-main {
+        margin-left: 20rem !important;
+        margin-right: 4rem !important;
+        /*margin-left: 160px;*/ /* Same as the width of the sidebar */
+        padding: 0px 10px;
+    }
+}
+
+/* small alyout: the sidebar is hidden in the burger menu, so the margin-left shouldbe reduced (since there is no space dedicated to the navbar on the left */
+
+@media (max-width: 991px) {
+    .my-main {
+        margin-left: 1rem !important;
+        margin-right: 1rem !important;
+        /*margin-left: 160px;*/ /* Same as the width of the sidebar */
+        padding: 0px 10px;
+    }
+}
+
+/* personalized h1 section titles with an orange bar underline */
+.section-title {
+	text-align: center;
+	padding-top: 2rem; 
+	padding-bottom: 1rem; 
+}
+
+.subsection-title {
+	padding-top: 2rem; 
+	padding-bottom: 1rem; 
+}
+
+h1 {
+    width: fit-content;
+    margin: 0 auto 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -30px;
+    right: -30px;
+    height: 3px;
+    background-color: orange;
+}
