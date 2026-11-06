@@ -1,6 +1,6 @@
 <?php 
 
-require('functions.php');
+require('./functions.php');
 
 function generate_preambule($the_latex, $conn) {
 	$the_latex .= "\documentclass{article}\n
@@ -123,7 +123,7 @@ function generate_awards($the_latex, $conn) {
 }
 
 function generate_projects($the_latex, $conn) {
-	$projects = get_projects($conn, true);
+	$projects = get_projects($conn, "", true);
 
 	$the_latex .= generate_section("Research projects", "\\faLightbulbO ");
 
@@ -222,6 +222,40 @@ function generate_summary_dissemination($the_latex, $conn) {
 }
 
 function generate_teaching($the_latex, $conn) {
+	$the_latex .= generate_section("Teaching", "\\faSlideshare");
+	$categories = [
+		"Recurring courses (in French)" => get_recurrent_courses($conn), 
+		"Guest lectures" => get_guest_courses($conn), 
+		"Teaching service" => get_teaching_service($conn)
+	];
+
+	foreach($categories as $category => $teaching) {
+		$the_latex .= generate_subsection($category);
+	
+		$the_latex .= "\\begin{itemize}\n";
+		foreach($teaching as $teach) {
+			if($category == "Teaching service") {
+				// do not print the number of hours for teaching service (only for real courses) nor the level
+				$hours = "";
+				$level = "";
+			} else {
+				$hours = $teach["hours"]."h, ";
+				$level = ", ".$teach["level"];
+			}
+			if($teach["end_date"] > "2222-01-01") {
+				$years = date('Y', strtotime($teach["end_date"])).", ";
+			} else {
+				$years = "";
+			}
+			$the_latex .= "\\item ".$teach["title"]." (".$years.$hours.$teach["school"].$level."): ".$teach["contents"]."\n";
+		}
+		$the_latex .= "\\end{itemize}\n";
+	}
+
+	return $the_latex;
+}
+
+function generate_summary_teaching($the_latex, $conn) {
 	$the_latex .= generate_section("Teaching", "\\faSlideshare");
 	$categories = [
 		"Recurring courses (in French)" => get_recurrent_courses($conn), 
@@ -392,17 +426,31 @@ function generate_summary_publications($the_latex, $conn) {
 	$the_latex .= generate_section("Publications", "\\faBook");
 	$publications = get_summary_publications($conn, true);
 	
-	// foreach($CATEGORIES as $category => $pretty_category) {
-	$previous_category = "";
-	$the_latex .= "\begin{tabular}{r|r|r|r|r|r}";
-	$the_latex .= "& Top (A*/A, Q1) & Good (B/Q2) & Medium (C, Q3) & Low (D, Q4) & N/A \\newline <br/>";
+	$the_latex .= "\begin{tabular}{r|r|r|r|r|r} <br/>";
+	$the_latex .= "& Top (A*/A, Q1) & Good (B/Q2) & Medium (C, Q3) & Low (D, Q4) & N/A \\\\ \\hline <br/>";
 	$first_category = true;
 	foreach($publications as $category => $count_ranks) {
-		$the_latex .= $category;	
-		foreach($count_ranks as $rank => $count) {
-			$the_latex .= " & ".$count;
-		}
-		$the_latex .= " \\newline <br/>";
+		$sum_top = 0;
+		$sum_top += (array_key_exists("A*", $count_ranks) ? $count_ranks["A*"] : 0);
+		$sum_top += (array_key_exists("A", $count_ranks) ? $count_ranks["A"] : 0);
+		$sum_top += (array_key_exists("Q1", $count_ranks) ? $count_ranks["Q1"] : 0);
+
+		$sum_good = 0;
+		$sum_good += (array_key_exists("B", $count_ranks) ? $count_ranks["B"] : 0);
+		$sum_good += (array_key_exists("Q2", $count_ranks) ? $count_ranks["Q2"] : 0);
+
+		$sum_medium = 0;
+		$sum_medium += (array_key_exists("C", $count_ranks) ? $count_ranks["C"] : 0);
+		$sum_medium += (array_key_exists("Q3", $count_ranks) ? $count_ranks["Q3"] : 0);
+
+		$sum_low = 0;
+		$sum_low += (array_key_exists("D", $count_ranks) ? $count_ranks["D"] : 0);
+		$sum_low += (array_key_exists("Q4", $count_ranks) ? $count_ranks["Q4"] : 0);
+
+		$sum_na = 0;
+		$sum_na += (array_key_exists("N/A", $count_ranks) ? $count_ranks["N/A"] : 0);
+		$the_latex .= $GLOBALS['CATEGORIES'][$category]; //str_replace("_", "\\_", $category);
+		$the_latex .= " & ".$sum_top." & ".$sum_good." & ".$sum_medium." & ".$sum_low." & ".$sum_na." \\\\  <br/>";
 	}
 	$the_latex .= "\\end{tabular}";
 
@@ -491,7 +539,7 @@ function generate_subtitle($the_assocative_array) {
 			$value .= "k";
 		}
 		// b. if this is a url, add a href with the http in the url name
-		if(strpos($value, "http") !== false) {
+		if($value !== null && strpos($value, "http") !== false) {
 			$value = "\\href{".$value."}{".str_replace("https://", "", $value)."}";
 		}
 		if($value != "") {

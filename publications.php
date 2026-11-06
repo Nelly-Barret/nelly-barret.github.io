@@ -28,16 +28,7 @@ try {
 		"nat_conf" => "#BFBA0B",
 		"manuscript" => "#F5A327"
 	];
-
-	$CATEGORIES = [
-		"int_journal" => "International journals", 
-		"int_conf" => "International conferences", 
-		"int_workshop" => "International workshops", 
-		"demo" => "Demonstrations",
-		"nat_conf" => "National conferences",
-		"manuscript" => "Manuscripts"
-	];
-
+	
 	// process the SQL result to obtain an arry of the form
 	// ["int_journal": [1, 2, 3], 
 	//    "int_conf": [4, 5], ...] or with keys being years when sorting by years

@@ -9,6 +9,15 @@ $TEMPLATE_SERVICE_SELECT = "SELECT s.seid, s.category, v.acronym, v.name, v.rank
 $TEMPLATE_SERVICE_SELECT_WITHOUT_ROLE = "SELECT s.seid, s.category, v.acronym, v.name, v.rank, s.role, GROUP_CONCAT(s.year ORDER BY year DESC SEPARATOR ', ') AS years FROM service s LEFT JOIN venue v ON s.venue_id = v.vid";
 $TEMPLATE_SERVICE_GROUP_SORT = "GROUP BY category, venue_id ORDER BY s.category, FIELD (v.rank, 'Q1', 'A*', 'A', 'Q2', 'B', 'Q3', 'C', 'Q4', 'D', 'N/A'), s.year DESC, v.acronym ASC;";
 
+$CATEGORIES = [
+    "int_journal" => "International journals", 
+    "int_conf" => "International conferences", 
+    "int_workshop" => "International workshops", 
+    "demo" => "Demonstrations",
+    "nat_conf" => "National conferences",
+    "manuscript" => "Manuscripts"
+];
+
 
 function execute_simple_query($conn, $sql) {
     try {
@@ -47,6 +56,36 @@ function get_guest_courses($conn) {
 function get_teaching_service($conn) {
     $SQL = "SELECT * FROM teaching WHERE category = 'service' AND `show` = 1 ORDER BY start_date DESC;";
     return execute_simple_query($conn, $SQL);
+}
+
+function get_summary_teaching($conn, $latex) {
+    $counts = [
+		"int_journal" => ["Q1" => 0, "Q2" => 0, "Q3" => 0, "Q4" => 0, "N/A" => 0], 
+		"int_conf" => ["A*" => 0, "A" => 0, "B" => 0, "C" => 0, "D" => 0, "N/A" => 0], 
+		"int_workshop" => ["A*" => 0, "A" => 0, "B" => 0, "C" => 0, "D" => 0, "N/A" => 0], 
+		"demo" => ["A*" => 0, "A" => 0, "B" => 0, "C" => 0, "D" => 0, "N/A" => 0],
+		"nat_conf" => ["A*" => 0, "A" => 0, "B" => 0, "C" => 0, "D" => 0, "N/A" => 0],
+		"manuscript" => ["A*" => 0, "A" => 0, "B" => 0, "C" => 0, "D" => 0, "N/A" => 0]
+	];
+
+	$SQL = "SELECT * FROM teaching t";
+	$summary = execute_simple_query($conn, $SQL);
+	foreach($summary as $row) {
+        if($latex) {
+            $the_category = $row["category"]; // str_replace("_", "\\_", $row["category"]);
+        } else {
+            $the_category = $row["category"];
+        }
+		if (!array_key_exists($the_category, $counts)) {
+			$counts[$the_category] = [];
+			if(!array_key_exists($row["rank"], $counts[$the_category])) {
+				$counts[$the_category][$row["rank"]] = 0;
+			}
+		}
+		$counts[$the_category][$row["rank"]] = $row["count"];
+	}
+    // print_r($counts);
+    return $counts;
 }
 
 function get_reasearch_training($conn) {
@@ -166,7 +205,7 @@ function get_summary_publications($conn, $latex) {
 	$summary = execute_simple_query($conn, $SQL);
 	foreach($summary as $row) {
         if($latex) {
-            $the_category = str_replace("_", "\\_", $row["category"]);
+            $the_category = $row["category"]; // str_replace("_", "\\_", $row["category"]);
         } else {
             $the_category = $row["category"];
         }
@@ -178,6 +217,7 @@ function get_summary_publications($conn, $latex) {
 		}
 		$counts[$the_category][$row["rank"]] = $row["count"];
 	}
+    // print_r($counts);
     return $counts;
 }
 
@@ -224,13 +264,19 @@ function get_wg($conn) {
 
 function get_projects($conn, $type = "", $show_only) {
     // $type is "current", or "former", or "" to get all projects
+    // $show_only is true to retrieve only projects for which show is true (i.e. should be displayed), false else.
     $CONDITION = "";
     if($type == "current") {
-        $CONDITION = " (end_date = '2222-01-01' OR end_date >= CURDATE()) ";
+        // get current projects only
+        $CONDITION = ($show_only ? "WHERE `show` = 1 AND " : "")." (end_date = '2222-01-01' OR end_date >= CURDATE()) ";
     } else if($type == "former") {
-        $CONDITION = " end_date < CURDATE() ";
+        // get former projects only
+        $CONDITION = ($show_only ? "WHERE `show` = 1 AND " : "")." end_date < CURDATE() ";
+    } else {
+        // get all projects
+        $CONDITION = ($show_only ? "WHERE `show` = 1" : "");
     }
-    $SQL = "SELECT * FROM project WHERE ".($show_only ? "`show` = 1 AND" : "").$CONDITION." ORDER BY end_date DESC, start_date DESC;";
+    $SQL = "SELECT * FROM project ".$CONDITION." ORDER BY end_date DESC, start_date DESC;";
     return execute_simple_query($conn, $SQL);
 }
 

@@ -1,6 +1,7 @@
 <?php 
+define('DOCROOT', $_SERVER['DOCUMENT_ROOT'].'/nbarret');
 session_start();
-$env = parse_ini_file('.env');
+$env = parse_ini_file(DOCROOT.'/.env');
 $servername = "localhost";
 $username = "nbarret";
 $password = $env["MYSQL_PASSWORD"];
