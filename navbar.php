@@ -24,7 +24,7 @@
 				<a class="nav-link" href="dissemination.php"><i class="fa-solid fa-microphone"></i>Talks and dissemination</a>
 			</li>
 			<li class="nav-item">
-				<a class="nav-link" href="internship.php"><i class="fa-solid fa-user-group"></i>Student supervision</a>
+				<a class="nav-link" href="supervision.php"><i class="fa-solid fa-user-group"></i>Student supervision</a>
 			</li>
 			<li class="nav-item">
 				<a class="nav-link" href="working-groups.php"><i class="fa-solid fa-people-group"></i>Working groups</a>

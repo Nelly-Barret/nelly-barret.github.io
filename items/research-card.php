@@ -64,13 +64,13 @@ try {
 				<!-- Associated publications -->
 				<h5>Associated publications</h5>
 					See <a href="publications.php" target="_blank">the publication page <i class="fa-solid fa-arrow-up-right-from-square"></i></a> for more info.
-					<ul>
+					<ol>
 					<?php while($publication = $projects_publications->fetch_assoc()): ?>
 						<?php if($publication["prid"] == $project["prid"]): ?>
 							<li><?=$publication["title"]?> <a href="<?=$publication["paper_url"]?>" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
 						<?php endif; ?>
 					<?php endwhile;?>
-					</ul>
+					</ol>
 				<!-- Tools and artifacts -->
 				<h5>Artifacts</h5>
 					<ul>

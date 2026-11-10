@@ -466,11 +466,11 @@ function generate_advising($the_latex, $conn) {
 		"Bachelor students" => get_bachelor_students($conn)
 	];
 
-	foreach($SQL_ADVISING as $category => $internships) {
+	foreach($SQL_ADVISING as $category => $supervisions) {
 		$the_latex .= generate_subsection($category);
 		$the_latex .= "\\begin{itemize}\n";
-		foreach($internships as $internship) {
-			$the_latex .= "\\item ".$internship["the_student"]." on ``".$internship["topic"]."'' with ".$internship["the_team"]." - ".$internship["semester"]." ".$internship["year"].", ".$internship["school"]."\n";
+		foreach($supervisions as $supervision) {
+			$the_latex .= "\\item ".$supervision["the_student"]." on ``".$supervision["topic"]."'' with ".$supervision["the_team"]." - ".$supervision["semester"]." ".$supervision["year"].", ".$supervision["school"]."\n";
 		}
 		$the_latex .= "\\end{itemize}\n";
 	}

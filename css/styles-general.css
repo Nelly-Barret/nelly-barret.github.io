@@ -17,3 +17,10 @@ a > i {
 .badge-bottom {
 	margin-bottom: 1rem !important;
 }
+
+/* center the footer and write it in grey */
+.the-footer {
+	color: grey !important; 
+	margin-left: 20rem !important;
+	text-align: center !important
+}

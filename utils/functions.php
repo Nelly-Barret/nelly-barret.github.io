@@ -3,7 +3,7 @@
 $CURRENT_STATUS_SQL = "CASE WHEN end_date = '2222-01-01' OR end_date > CURDATE() THEN 'Current' ELSE 'Finished' END AS status";
 // GROUP CONCAT to create the list of advisors
 $GROUP_CONCAT_ADVISORS = "GROUP_CONCAT(CONCAT(pe2.first_name, ' ', pe2.last_name, ' (', ss.supervisor_role, ')') ORDER BY person_position ASC SEPARATOR ', ') AS the_team";
-$JOINS_FOR_GROUP_CONCAT = "LEFT JOIN internship_supervisor ss ON s.iid = ss.internship_id LEFT JOIN person pe2 ON ss.supervisor_id = pe2.peid ";
+$JOINS_FOR_GROUP_CONCAT = "LEFT JOIN supervision_supervisor ss ON s.iid = ss.supervision_id LEFT JOIN person pe2 ON ss.supervisor_id = pe2.peid ";
 // for service (conference and workshop organizer, chair, pc, and reviews)
 $TEMPLATE_SERVICE_SELECT = "SELECT s.seid, s.category, v.acronym, v.name, v.rank, s.role, GROUP_CONCAT(CASE WHEN s.role <> '' THEN CONCAT(s.year, ' (', s.role, ')') ELSE s.year END ORDER BY year DESC SEPARATOR ', ') AS years FROM service s LEFT JOIN venue v ON s.venue_id = v.vid";
 $TEMPLATE_SERVICE_SELECT_WITHOUT_ROLE = "SELECT s.seid, s.category, v.acronym, v.name, v.rank, s.role, GROUP_CONCAT(s.year ORDER BY year DESC SEPARATOR ', ') AS years FROM service s LEFT JOIN venue v ON s.venue_id = v.vid";
@@ -54,7 +54,8 @@ function get_guest_courses($conn) {
 }
 
 function get_teaching_service($conn) {
-    $SQL = "SELECT * FROM teaching WHERE category = 'service' AND `show` = 1 ORDER BY start_date DESC;";
+    global $CURRENT_STATUS_SQL;
+    $SQL = "SELECT *, ".$CURRENT_STATUS_SQL." FROM teaching WHERE category = 'service' AND `show` = 1 ORDER BY start_date DESC;";
     return execute_simple_query($conn, $SQL);
 }
 
@@ -134,11 +135,19 @@ function get_institutional_responsabilities($conn, $show_only) {
 	return execute_simple_query($conn, $SQL);
 }
 
+function get_phd_students($conn) {
+    global $GROUP_CONCAT_ADVISORS;
+    global $JOINS_FOR_GROUP_CONCAT;
+    global $CURRENT_STATUS_SQL;
+    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%PhD%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+	return execute_simple_query($conn, $SQL);
+}
+
 function get_engineer_students($conn) {
     global $GROUP_CONCAT_ADVISORS;
     global $JOINS_FOR_GROUP_CONCAT;
     global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM internship s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Engineer%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Engineer%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
 	return execute_simple_query($conn, $SQL);
 }
 
@@ -146,7 +155,7 @@ function get_master_students($conn) {
     global $GROUP_CONCAT_ADVISORS;
     global $JOINS_FOR_GROUP_CONCAT;
     global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM internship s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Master%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Master%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
 	return execute_simple_query($conn, $SQL);
 }
 
@@ -154,7 +163,7 @@ function get_bachelor_students($conn) {
     global $GROUP_CONCAT_ADVISORS;
     global $JOINS_FOR_GROUP_CONCAT;
     global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM internship s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level  LIKE '%Bachelor%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level  LIKE '%Bachelor%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
 	return execute_simple_query($conn, $SQL);
 }
 
@@ -323,7 +332,7 @@ function get_items_for_research($conn, $type = "", $show_only) {
     // involvement (involvement rate)
     // statut (writing, submitted, next phase, accepted, ongoing, finished, rejected)
     // notes
-    $SQL = "SELECT pr.prid as the_id, 'project' as `type`, pr.short_title as short_title, pr.grant_type as `type`, pr.opening_date as opening, pr.deadline1 as deadline1, pr.deadline2 as deadline2, pr.start_date as `start_date`, pr.end_date as end_date, 0 as duration, CONCAT(p.first_name, ' ', p.last_name) as pi, null as student, pr.involvement_rate as involvement, null as status, pr.notes as notes FROM project pr LEFT JOIN person p ON pr.leader = p.peid WHERE pr.start_date >= '2025-09-01' UNION SELECT i.iid as the_id, 'internship' as `type`, i.topic as short_title, i.grant_type as `type`, null as opening, null as deadline1, null as deadline2, i.start_date as `start_date`, i.end_date as end_date, 0 as duration, CONCAT(p.first_name, ' ', p.last_name) as pi, CONCAT(p2.first_name, ' ', p2.last_name) as student, i.involvement_rate as involvement, null as status, i.notes as notes FROM internship i LEFT JOIN internship_supervisor isu ON i.iid = isu.internship_id AND supervisor_role = 'Advisor' LEFT JOIN person p ON isu.supervisor_id = p.peid LEFT JOIN person p2 ON i.person_id = p2.peid WHERE i.start_date >= '2025-09-01' ORDER BY end_date DESC, start_date DESC;";
+    $SQL = "SELECT pr.prid as the_id, 'project' as `type`, pr.short_title as short_title, pr.grant_type as `type`, pr.opening_date as opening, pr.deadline1 as deadline1, pr.deadline2 as deadline2, pr.start_date as `start_date`, pr.end_date as end_date, 0 as duration, CONCAT(p.first_name, ' ', p.last_name) as pi, null as student, pr.involvement_rate as involvement, null as status, pr.notes as notes FROM project pr LEFT JOIN person p ON pr.leader = p.peid WHERE pr.start_date >= '2025-09-01' UNION SELECT i.iid as the_id, 'internship' as `type`, i.topic as short_title, i.grant_type as `type`, null as opening, null as deadline1, null as deadline2, i.start_date as `start_date`, i.end_date as end_date, 0 as duration, CONCAT(p.first_name, ' ', p.last_name) as pi, CONCAT(p2.first_name, ' ', p2.last_name) as student, i.involvement_rate as involvement, null as status, i.notes as notes FROM supervision i LEFT JOIN supervision_supervisor isu ON i.iid = isu.supervision_id AND supervisor_role = 'Advisor' LEFT JOIN person p ON isu.supervisor_id = p.peid LEFT JOIN person p2 ON i.person_id = p2.peid WHERE i.start_date >= '2025-09-01' ORDER BY end_date DESC, start_date DESC;";
     return execute_simple_query($conn, $SQL);
 }
 

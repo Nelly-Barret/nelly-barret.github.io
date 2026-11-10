@@ -4,11 +4,11 @@ require('./utils/utils.php');
 require('./utils/functions.php');
 
 try {
-	$SQL_COUNT_BACHELOR_STUDENTS = "SELECT COUNT(DISTINCT person_id) AS nb_bachelors FROM internship WHERE level LIKE '%Bachelor%';"; // count the distinct number of people
+	$SQL_COUNT_BACHELOR_STUDENTS = "SELECT COUNT(DISTINCT person_id) AS nb_bachelors FROM supervision WHERE level LIKE '%Bachelor%';"; // count the distinct number of people
 	$nb_bachelors = $conn->query($SQL_COUNT_BACHELOR_STUDENTS);
 	$nb_bachelor = $nb_bachelors->fetch_assoc(); // fetch the first (and only) row with the count
 
-	$SQL_COUNT_MASTER_STUDENTS = "SELECT COUNT(DISTINCT person_id) AS nb_masters FROM internship WHERE level LIKE '%Master%' OR level LIKE '%Engineer%';"; // count the distinct number of people
+	$SQL_COUNT_MASTER_STUDENTS = "SELECT COUNT(DISTINCT person_id) AS nb_masters FROM supervision WHERE level LIKE '%Master%' OR level LIKE '%Engineer%';"; // count the distinct number of people
 	$nb_masters = $conn->query($SQL_COUNT_MASTER_STUDENTS);
 	$nb_master = $nb_masters->fetch_assoc(); // fetch the first (and only) row with the count
 } catch (Exception $e) {
