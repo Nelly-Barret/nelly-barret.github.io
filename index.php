@@ -17,6 +17,10 @@
 						<p><a href="mailto:nelly.barret@insa-lyon.fr" title="nelly.barret@insa-lyon.fr"><i class="fa-solid fa-envelope"></i>nelly.barret@insa-lyon.fr</a> | <a href="https://www.linkedin.com/in/nelly-barret-03908711b" target="_blank"><i class="fa-brands fa-linkedin" style="color: RoyalBlue !important;"></i>LinkedIn</a> | <a href="https://orcid.org/0000-0002-3469-4149" target="_blank"><i class="fa-brands fa-orcid" style="color: YellowGreen !important;"></i>0000-0002-3469-4149</a> | <a href="https://scholar.google.com/citations?user=t2mRA04AAAAJ&hl=fr&oi=ao" target="_blank"><i class="fa-brands fa-google-scholar"></i>Google Scholar</a></p>
 						<br/>
 
+						<!-- <div class="alert alert-danger" role="alert">
+						<b>This webpage is currently under maintenance by the lab. Only this page shows up, other pages are down.</b> <br/> Thank for your patience!
+						</div> -->
+
 						<p>Associate professor at <a href="https://www.insa-lyon.fr/" target="_blank">INSA Lyon</a> and the <a href="https://liris.cnrs.fr/" target="_blank">LIRIS lab</a> (<a href="https://projet.liris.cnrs.fr/drim/" target="_blank">DRIM team</a>) since September 2025, I am interested in <b>heterogeneous data management, data integration, interoperability, data exploration</b>, possibly being AI- and/or LLM-flavoured. <br/>
 						Previously, I enjoyed working at the <a href="https://www.deib.polimi.it/eng/home-page" target="_blank">DEIB department</a> of <a href="https://www.polimi.it/en" target="_blank">Politecnico di Milano</a> as a post-doctoral researcher and <a href="https://www.inria.fr/fr/centre-inria-saclay-ile-de-france" target="_blank">Inria Saclay</a> as a PhD student supervised by Pr. <a href="https://pages.saclay.inria.fr/ioana.manolescu/" target="_blank">Ioana Manolescu</a>. My thesis was on summarization and exploration of semi-structured datasets.</p> <br/>
 					</div>
