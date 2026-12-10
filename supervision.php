@@ -53,6 +53,11 @@ try {
 				<?php include("./items/supervision-table.php"); ?>
 
 				<!-- Engineer -->
+				<h2 class="subsection-title">Team engineers</h2>
+				<?php $items = get_team_engineers($conn); ?>
+				<?php include("./items/supervision-table.php"); ?>
+
+				<!-- Engineer -->
 				<h2 class="subsection-title">Engineer students</h2>
 				<?php $items = get_engineer_students($conn); ?>
 				<?php include("./items/supervision-table.php"); ?>

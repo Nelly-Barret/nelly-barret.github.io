@@ -4,6 +4,8 @@ $CURRENT_STATUS_SQL = "CASE WHEN end_date = '2222-01-01' OR end_date > CURDATE()
 // GROUP CONCAT to create the list of advisors
 $GROUP_CONCAT_ADVISORS = "GROUP_CONCAT(CONCAT(pe2.first_name, ' ', pe2.last_name, ' (', ss.supervisor_role, ')') ORDER BY person_position ASC SEPARATOR ', ') AS the_team";
 $JOINS_FOR_GROUP_CONCAT = "LEFT JOIN supervision_supervisor ss ON s.iid = ss.supervision_id LEFT JOIN person pe2 ON ss.supervisor_id = pe2.peid ";
+// complete SQL query to retrieved supervised people, the XXX needs to be replaced with the level of interest ('Bachelor%', 'Master%', 'Engineer%', 'Graduate%' for graduate engineers and master employed as team engineers, or 'PhD%')
+$SUPERVISION_SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE 'XXX' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, year DESC, FIELD (semester, 'winter', 'fall', 'summer', 'spring');";
 // for service (conference and workshop organizer, chair, pc, and reviews)
 $TEMPLATE_SERVICE_SELECT = "SELECT s.seid, s.category, v.acronym, v.name, v.rank, s.role, GROUP_CONCAT(CASE WHEN s.role <> '' THEN CONCAT(s.year, ' (', s.role, ')') ELSE s.year END ORDER BY year DESC SEPARATOR ', ') AS years FROM service s LEFT JOIN venue v ON s.venue_id = v.vid";
 $TEMPLATE_SERVICE_SELECT_WITHOUT_ROLE = "SELECT s.seid, s.category, v.acronym, v.name, v.rank, s.role, GROUP_CONCAT(s.year ORDER BY year DESC SEPARATOR ', ') AS years FROM service s LEFT JOIN venue v ON s.venue_id = v.vid";
@@ -136,34 +138,32 @@ function get_institutional_responsabilities($conn, $show_only) {
 }
 
 function get_phd_students($conn) {
-    global $GROUP_CONCAT_ADVISORS;
-    global $JOINS_FOR_GROUP_CONCAT;
-    global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%PhD%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    global $SUPERVISION_SQL;
+    $SQL = str_replace("XXX", "PhD%", $SUPERVISION_SQL);
+    return execute_simple_query($conn, $SQL);
+}
+
+function get_team_engineers($conn) {
+    global $SUPERVISION_SQL;
+    $SQL = str_replace("XXX", "Graduate%", $SUPERVISION_SQL);
 	return execute_simple_query($conn, $SQL);
 }
 
 function get_engineer_students($conn) {
-    global $GROUP_CONCAT_ADVISORS;
-    global $JOINS_FOR_GROUP_CONCAT;
-    global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Engineer%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    global $SUPERVISION_SQL;
+    $SQL = str_replace("XXX", "Engineer%", $SUPERVISION_SQL);
 	return execute_simple_query($conn, $SQL);
 }
 
 function get_master_students($conn) {
-    global $GROUP_CONCAT_ADVISORS;
-    global $JOINS_FOR_GROUP_CONCAT;
-    global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level LIKE '%Master%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    global $SUPERVISION_SQL;
+    $SQL = str_replace("XXX", "Master%", $SUPERVISION_SQL);
 	return execute_simple_query($conn, $SQL);
 }
 
 function get_bachelor_students($conn) {
-    global $GROUP_CONCAT_ADVISORS;
-    global $JOINS_FOR_GROUP_CONCAT;
-    global $CURRENT_STATUS_SQL;
-    $SQL = "SELECT s.*, p.*, ".$CURRENT_STATUS_SQL.", CONCAT(p.first_name, ' ', p.last_name) AS the_student, ".$GROUP_CONCAT_ADVISORS." FROM supervision s LEFT JOIN person p ON s.person_id = p.peid ".$JOINS_FOR_GROUP_CONCAT." WHERE s.level  LIKE '%Bachelor%' AND s.`show` = 1 GROUP BY s.iid ORDER BY status ASC, FIELD (semester, 'winter', 'spring', 'summer', 'fall');";
+    global $SUPERVISION_SQL;
+    $SQL = str_replace("XXX", "Bachelor%", $SUPERVISION_SQL);
 	return execute_simple_query($conn, $SQL);
 }
 
