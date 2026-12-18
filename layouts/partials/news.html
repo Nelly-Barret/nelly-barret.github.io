@@ -1,0 +1,6 @@
+<ul>
+{{ range first 5 (sort .Site.Data.news ".date" "desc") }}
+  <li><time datetime="{{ .date }}">{{ dateFormat "2 January 2006" .date }}</time>
+      — {{ .title }}</li>
+{{ end }}
+</ul>

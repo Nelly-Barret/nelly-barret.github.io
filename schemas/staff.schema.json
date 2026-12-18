@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Person",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "role"],
+    "additionalProperties": false,
+    "properties": {
+      "name":  { "type": "string", "minLength": 3 },
+      "role":  { "type": "string" },
+      "email": { "type": "string", "format": "email" },
+      "url":   { "type": "string", "format": "uri" }
+    }
+  }
+}

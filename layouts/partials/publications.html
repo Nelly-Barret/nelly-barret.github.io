@@ -1,0 +1,9 @@
+<ol class="pub">
+{{ range sort .Site.Data.publications ".year" "desc" }}
+  <li>
+    {{ .authors }}.
+    {{ with .url }}<a href="{{ . }}">{{ end }}“{{ .title }}”{{ with .url }}</a>{{ end }}.
+    <span class="venue">{{ .venue }}, {{ .year }}.</span>
+  </li>
+{{ end }}
+</ol>

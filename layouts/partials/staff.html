@@ -1,0 +1,9 @@
+<ul>
+{{ range .Site.Data.staff }}
+  <li>
+    <strong>{{ .name }}</strong> — {{ .role }}
+    {{ with .email }}· <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    {{ with .url }}· <a href="{{ . }}">page</a>{{ end }}
+  </li>
+{{ end }}
+</ul>

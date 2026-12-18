@@ -1,0 +1,18 @@
+{{ define "main" }}
+
+<section id="intro">
+  <h1>{{ .Site.Title }}</h1>
+  <p>{{ .Site.Params.description }} — {{ .Site.Params.affiliation }}.</p>
+  <p><a href="/about/">More about me →</a></p>
+</section>
+
+<h2 id="news">News</h2>
+{{ partial "news.html" . }}
+
+<h2 id="publications">Publications</h2>
+{{ partial "publications.html" . }}
+
+<h2 id="team">Team / Contact</h2>
+{{ partial "staff.html" . }}
+
+{{ end }}

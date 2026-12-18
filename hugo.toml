@@ -1,0 +1,22 @@
+baseURL = "https://perso.liris.cnrs.fr/nelly.barret/"
+title = "Nelly Barret"
+languageCode = "en-us"
+
+[params]
+  description = "Researcher — LIRIS, CNRS"
+  affiliation = "LIRIS UMR 5205, Lyon"
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 2
+
+[[menu.main]]
+  name = "Research"
+  url = "/research/"
+  weight = 2

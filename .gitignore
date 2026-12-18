@@ -11,3 +11,6 @@ Readme.txt
 .git-credentials
 .vscode-server/*
 .vscodium-server/*
+public/
+node_modules/
+resources/
